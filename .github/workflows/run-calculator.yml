@@ -1,0 +1,25 @@
+name: Run Calculator
+
+on:
+  workflow_dispatch:
+    inputs:
+      expression:
+        description: '계산할 식을 입력하세요'
+        required: true
+        default: '2+3*4'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run calculator
+        run: python calculator.py "${{ github.event.inputs.expression }}"
