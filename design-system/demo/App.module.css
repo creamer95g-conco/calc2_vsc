@@ -56,3 +56,26 @@
   grid-template-columns: 1fr 1fr;
   gap: var(--ccs-space-4);
 }
+
+.filterRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--ccs-space-4);
+}
+
+.paginationRow {
+  margin-top: var(--ccs-space-4);
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ccs-space-4);
+}
+
+.fieldLabel {
+  font-size: var(--ccs-font-size-sm);
+  font-weight: 600;
+  color: var(--ccs-black-alpha-100);
+  margin: 0 0 var(--ccs-space-2);
+}

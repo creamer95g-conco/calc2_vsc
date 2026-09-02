@@ -11,6 +11,10 @@ React + TypeScript + CSS Modules로 구현되어 있으며, 각 웹앱에서 소
 - **브랜드 로고**: `src/assets/coanko-logo.png` ((주)코앤코시스템 로고, 로고 자체는 변형 없이 원본 사용)
 - **브랜드 컬러**: 로고의 블루 톤에서 추출한 Primary 컬러(`#3D78C4` 계열)
 - **폰트**: [SUIT](https://sun.fmkorea.com/) (Variable, CDN 로드)
+- **아이콘**: 구글 [Material Symbols](https://fonts.google.com/icons) (Outlined, Variable, CDN 로드) —
+  피그마 [Material 3 Design Kit](https://www.figma.com/design/1DxeRNHMR6P5YnmjZneTzQ) "Getting started" 문서에서
+  안내하는 아이콘셋을 그대로 채택했습니다. 이 파일 자체에는 실제 컴포넌트가 없고 문서 페이지만 있어
+  Figma에서 직접 추출하지 않고 표준 아이콘 폰트로 통합했습니다.
 
 ## 시작하기
 
@@ -29,10 +33,11 @@ design-system/
     tokens/       # 컬러, 타이포그래피, spacing, radius 등 디자인 토큰 (TS)
     styles/       # SUIT 폰트, CSS 변수, 글로벌 스타일
     components/   # Button, Badge, Card, Input, Avatar, Tag, Sidebar, RightSidebar, Topbar,
-                  # StatCard, Table, LineChart, DonutChart, BarList, StackedBarChart
+                  # StatCard, Table, LineChart, DonutChart, BarList, StackedBarChart,
+                  # Icon, Checkbox, Radio, Switch, Textarea, Select, Dialog, Tabs, Toast, Pagination
     assets/       # 코앤코 로고
     index.ts      # 전체 barrel export
-  demo/           # 컴포넌트를 조합한 샘플 대시보드 페이지 (Vite dev 서버)
+  demo/           # 대시보드 + 내부 업무화면(회원 관리) 샘플 페이지 (Vite dev 서버)
 ```
 
 ## 사용 예시
@@ -57,6 +62,18 @@ import "@coanko/design-system/src/styles/global.css";
 - `DonutChart`: 도넛 차트 + 범례
 - `BarList`: 항목별 수평 막대 리스트 (예: 유입 채널)
 - `StackedBarChart`: 카테고리별 누적 막대 차트 (예: 월별 마케팅 지표)
+
+## 내부 업무화면용 컴포넌트
+
+대시보드 외 CRUD성 업무화면(등록/수정/목록)을 위한 요소들입니다. `demo/AdminPage.tsx`에
+회원 관리 화면 예시로 전부 조합되어 있습니다.
+
+- `Icon`: Material Symbols 아이콘 래퍼 (`<Icon name="check" />`처럼 아이콘 이름으로 사용)
+- 폼 요소: `Checkbox`, `Radio`, `Switch`, `Textarea`, `Select`
+- `Dialog`: 모달 (Portal로 렌더링, ESC/배경 클릭으로 닫힘)
+- `Tabs`: 탭 네비게이션
+- `Toast` / `useToast`: 앱을 `<ToastProvider>`로 감싼 뒤 `const { toast } = useToast()`로 사용
+- `Table`의 `sortable`/`selectable` 옵션과 `Pagination`: 목록 화면에서 정렬·행 선택·페이지네이션
 
 ## 향후 작업
 
