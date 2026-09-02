@@ -1,0 +1,27 @@
+.card {
+  background: var(--ccs-color-neutral-0);
+  border: 1px solid var(--ccs-color-neutral-200);
+  border-radius: var(--ccs-radius-lg);
+  box-shadow: var(--ccs-shadow-sm);
+  padding: var(--ccs-space-6);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--ccs-space-4);
+}
+
+.title {
+  font-size: var(--ccs-font-size-lg);
+  font-weight: 700;
+  color: var(--ccs-color-neutral-900);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: var(--ccs-font-size-sm);
+  color: var(--ccs-color-neutral-500);
+  margin: 2px 0 0;
+}

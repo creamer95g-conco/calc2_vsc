@@ -1,0 +1,31 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 var(--ccs-space-2);
+  border-radius: var(--ccs-radius-sm);
+  background: var(--ccs-color-neutral-100);
+  color: var(--ccs-color-neutral-700);
+  font-family: var(--ccs-font-sans);
+  font-size: var(--ccs-font-size-xs);
+  font-weight: 500;
+}
+
+.removeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+  padding: 0;
+}
+
+.removeButton:hover {
+  opacity: 1;
+}

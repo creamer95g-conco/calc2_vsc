@@ -1,0 +1,17 @@
+@import "./fonts.css";
+@import "./variables.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ccs-font-sans);
+  font-size: var(--ccs-font-size-base);
+  color: var(--ccs-black-alpha-100);
+  background: var(--ccs-surface-muted);
+  -webkit-font-smoothing: antialiased;
+}

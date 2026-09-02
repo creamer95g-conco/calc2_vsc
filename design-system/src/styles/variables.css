@@ -1,0 +1,97 @@
+/* src/tokens/*.ts 값과 반드시 동기화할 것 */
+:root {
+  --ccs-color-primary-50: #eef4fc;
+  --ccs-color-primary-100: #d7e6f7;
+  --ccs-color-primary-200: #b0cdef;
+  --ccs-color-primary-300: #85b1e5;
+  --ccs-color-primary-400: #5c96da;
+  --ccs-color-primary-500: #3d78c4;
+  --ccs-color-primary-600: #2f5fa0;
+  --ccs-color-primary-700: #274c81;
+  --ccs-color-primary-800: #203d68;
+  --ccs-color-primary-900: #1a3153;
+
+  --ccs-color-neutral-0: #ffffff;
+  --ccs-color-neutral-50: #f8fafc;
+  --ccs-color-neutral-100: #f1f5f9;
+  --ccs-color-neutral-200: #e2e8f0;
+  --ccs-color-neutral-300: #cbd5e1;
+  --ccs-color-neutral-400: #94a3b8;
+  --ccs-color-neutral-500: #64748b;
+  --ccs-color-neutral-600: #475569;
+  --ccs-color-neutral-700: #334155;
+  --ccs-color-neutral-800: #1e293b;
+  --ccs-color-neutral-900: #0f172a;
+
+  --ccs-color-success-50: #eafbf1;
+  --ccs-color-success-500: #16a34a;
+  --ccs-color-success-600: #15803d;
+
+  --ccs-color-warning-50: #fef6e7;
+  --ccs-color-warning-500: #f59e0b;
+  --ccs-color-warning-600: #b45309;
+
+  --ccs-color-danger-50: #fdedec;
+  --ccs-color-danger-500: #dc2626;
+  --ccs-color-danger-600: #b91c1c;
+
+  --ccs-color-info-50: #eaf6fd;
+  --ccs-color-info-500: #0ea5e9;
+  --ccs-color-info-600: #0284c7;
+
+  /* SnowUI Dashboard UI Kit(피그마 커뮤니티) 실측 뉴트럴/서페이스/파스텔 톤 */
+  --ccs-black-alpha-4: rgba(0, 0, 0, 0.04);
+  --ccs-black-alpha-10: rgba(0, 0, 0, 0.1);
+  --ccs-black-alpha-20: rgba(0, 0, 0, 0.2);
+  --ccs-black-alpha-40: rgba(0, 0, 0, 0.4);
+  --ccs-black-alpha-80: rgba(0, 0, 0, 0.8);
+  --ccs-black-alpha-100: #1c1c1c;
+
+  --ccs-surface-base: #ffffff;
+  --ccs-surface-muted: #f9f9fa;
+
+  --ccs-pastel-brand: #eef4fc;
+  --ccs-pastel-indigo: #edeefc;
+  --ccs-pastel-cyan: #a0bce8;
+  --ccs-pastel-mint: #6be6d3;
+  --ccs-pastel-blue: #7dbbff;
+  --ccs-pastel-purple: #b899eb;
+  --ccs-pastel-green: #71dd8c;
+
+  --ccs-font-sans: "SUIT", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+
+  --ccs-font-size-xs: 12px;
+  --ccs-font-size-sm: 13px;
+  --ccs-font-size-base: 14px;
+  --ccs-font-size-md: 15px;
+  --ccs-font-size-lg: 16px;
+  --ccs-font-size-xl: 18px;
+  --ccs-font-size-2xl: 20px;
+  --ccs-font-size-3xl: 24px;
+  --ccs-font-size-4xl: 30px;
+  --ccs-font-size-5xl: 36px;
+
+  --ccs-space-1: 4px;
+  --ccs-space-2: 8px;
+  --ccs-space-3: 12px;
+  --ccs-space-4: 16px;
+  --ccs-space-5: 20px;
+  --ccs-space-6: 24px;
+  --ccs-space-7: 28px;
+  --ccs-space-8: 28px;
+  --ccs-space-10: 40px;
+  --ccs-space-12: 48px;
+  --ccs-space-16: 80px;
+
+  --ccs-radius-xs: 6px;
+  --ccs-radius-sm: 8px;
+  --ccs-radius-md: 12px;
+  --ccs-radius-lg: 16px;
+  --ccs-radius-xl: 20px;
+  --ccs-radius-full: 9999px;
+
+  --ccs-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ccs-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --ccs-shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.1);
+}
