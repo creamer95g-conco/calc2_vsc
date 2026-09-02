@@ -1,0 +1,71 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ccs-space-4);
+  background: var(--ccs-surface-muted);
+  border-radius: var(--ccs-radius-xl);
+  padding: var(--ccs-space-6);
+}
+
+.title {
+  font-size: var(--ccs-font-size-base);
+  font-weight: 600;
+  color: var(--ccs-black-alpha-100);
+  margin: 0;
+}
+
+.body {
+  display: flex;
+  gap: var(--ccs-space-4);
+}
+
+.yAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: var(--ccs-font-size-xs);
+  color: var(--ccs-black-alpha-40);
+  text-align: right;
+}
+
+.chartArea {
+  flex: 1;
+  min-width: 0;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  border-bottom: 1px solid var(--ccs-black-alpha-10);
+}
+
+.barColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  max-width: 28px;
+  margin: 0 auto;
+}
+
+.segment:first-child {
+  border-radius: var(--ccs-radius-xs) var(--ccs-radius-xs) 0 0;
+}
+
+.segment {
+  width: 100%;
+}
+
+.xAxis {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--ccs-font-size-xs);
+  color: var(--ccs-black-alpha-40);
+  margin-top: var(--ccs-space-2);
+}
+
+.xAxis span {
+  flex: 1;
+  text-align: center;
+}

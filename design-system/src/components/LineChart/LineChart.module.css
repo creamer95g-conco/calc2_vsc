@@ -1,0 +1,73 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ccs-space-4);
+  background: var(--ccs-surface-muted);
+  border-radius: var(--ccs-radius-xl);
+  padding: var(--ccs-space-6);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--ccs-space-4);
+}
+
+.tab {
+  font-size: var(--ccs-font-size-base);
+  color: var(--ccs-black-alpha-40);
+  font-weight: 400;
+}
+
+.tabActive {
+  color: var(--ccs-black-alpha-100);
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--ccs-space-4);
+  margin-left: auto;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--ccs-font-size-xs);
+  color: var(--ccs-black-alpha-100);
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--ccs-radius-full);
+}
+
+.body {
+  display: flex;
+  gap: var(--ccs-space-4);
+}
+
+.yAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: var(--ccs-font-size-xs);
+  color: var(--ccs-black-alpha-40);
+  text-align: right;
+}
+
+.chartArea {
+  flex: 1;
+  min-width: 0;
+}
+
+.xAxis {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--ccs-font-size-xs);
+  color: var(--ccs-black-alpha-40);
+  margin-top: var(--ccs-space-2);
+}

@@ -1,0 +1,78 @@
+.sidebar {
+  width: 280px;
+  height: 100%;
+  background: var(--ccs-surface-base);
+  border-left: 0.5px solid var(--ccs-black-alpha-10);
+  padding: var(--ccs-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ccs-space-4);
+  overflow-y: auto;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sectionTitle {
+  padding: 4px;
+  font-size: var(--ccs-font-size-base);
+  color: var(--ccs-black-alpha-100);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ccs-space-2);
+  padding: var(--ccs-space-2);
+  border-radius: var(--ccs-radius-md);
+}
+
+.row:hover {
+  background: var(--ccs-black-alpha-4);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ccs-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: var(--ccs-font-size-xs);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+.primary {
+  font-size: var(--ccs-font-size-base);
+  color: var(--ccs-black-alpha-100);
+}
+
+.secondary {
+  font-size: var(--ccs-font-size-xs);
+  color: var(--ccs-black-alpha-40);
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: var(--ccs-space-2);
+  padding: var(--ccs-space-2);
+  border-radius: var(--ccs-radius-sm);
+}
+
+.contactRow:hover {
+  background: var(--ccs-black-alpha-4);
+}
+
+.contactName {
+  font-size: var(--ccs-font-size-base);
+  color: var(--ccs-black-alpha-100);
+}

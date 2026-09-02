@@ -10,5 +10,10 @@ export * from "./components/Sidebar";
 export * from "./components/Topbar";
 export * from "./components/StatCard";
 export * from "./components/Table";
+export * from "./components/RightSidebar";
+export * from "./components/LineChart";
+export * from "./components/DonutChart";
+export * from "./components/BarList";
+export * from "./components/StackedBarChart";
 
 export { default as coankoLogo } from "./assets/coanko-logo.png";

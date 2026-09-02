@@ -1,13 +1,19 @@
 import {
   Avatar,
+  BarList,
   Badge,
   Button,
   Card,
+  DonutChart,
+  LineChart,
+  RightSidebar,
   Sidebar,
+  StackedBarChart,
   StatCard,
   Table,
   Tag,
   Topbar,
+  colors,
 } from "../src";
 import styles from "./App.module.css";
 
@@ -75,6 +81,52 @@ export default function App() {
             <StatCard label="처리중 건" value="58" tone="purple" deltaLabel="8.7%" trend="down" />
           </div>
 
+          <LineChart
+            tabs={["Total Users", "Total Projects", "Operating Status"]}
+            activeTab="Total Users"
+            categories={["1월", "2월", "3월", "4월", "5월", "6월", "7월"]}
+            yLabels={["30K", "20K", "10K", "0"]}
+            series={[
+              { name: "이번 년도", color: colors.primary[600], fill: true, data: [12, 11, 8, 13, 25, 28, 22] },
+              { name: "작년", color: colors.pastel.blue, dashed: true, data: [6, 13, 12, 21, 8, 7, 23] },
+            ]}
+          />
+
+          <div className={styles.chartGrid}>
+            <BarList
+              title="유입 채널"
+              items={[
+                { label: "Google", value: 62 },
+                { label: "YouTube", value: 48 },
+                { label: "Instagram", value: 35 },
+                { label: "Pinterest", value: 71 },
+                { label: "Facebook", value: 22 },
+                { label: "Twitter", value: 29 },
+              ]}
+            />
+            <DonutChart
+              title="지역별 접속 비중"
+              data={[
+                { label: "서울", value: 52.1, color: colors.blackAlpha[100] },
+                { label: "경기", value: 22.8, color: colors.pastel.blue },
+                { label: "부산", value: 13.9, color: colors.pastel.cyan },
+                { label: "기타", value: 11.2, color: colors.pastel.green },
+              ]}
+            />
+          </div>
+
+          <StackedBarChart
+            title="마케팅 & SEO"
+            categories={["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"]}
+            yLabels={["30K", "20K", "10K", "0"]}
+            series={[
+              { name: "인디고", color: colors.pastel.indigo, data: [2, 5, 3, 6, 1, 4, 2, 5, 3, 6, 1, 4] },
+              { name: "민트", color: colors.pastel.mint, data: [3, 4, 2, 5, 3, 6, 1, 4, 2, 5, 3, 6] },
+              { name: "브랜드", color: colors.primary[600], data: [4, 3, 6, 1, 4, 2, 5, 3, 6, 1, 4, 2] },
+              { name: "블루", color: colors.pastel.blue, data: [5, 2, 4, 3, 6, 1, 4, 2, 5, 3, 6, 1] },
+            ]}
+          />
+
           <Card title="최근 주문" subtitle="최근 4건의 주문 내역입니다.">
             <Table<OrderRow>
               rowKey={(row) => row.id}
@@ -112,6 +164,24 @@ export default function App() {
           </div>
         </div>
       </div>
+      <RightSidebar
+        notifications={[
+          { key: "n1", message: "버그를 수정했습니다.", time: "방금 전", tone: "indigo" },
+          { key: "n2", message: "신규 회원이 가입했습니다.", time: "59분 전", tone: "brand" },
+          { key: "n3", message: "Andi Lane 님이 구독했습니다.", time: "오늘, 11:59 AM", tone: "indigo" },
+        ]}
+        activities={[
+          { key: "a1", name: "관리자", message: "스타일을 변경했습니다.", time: "방금 전" },
+          { key: "a2", name: "김민준", message: "새 버전을 배포했습니다.", time: "59분 전" },
+          { key: "a3", name: "이서연", message: "버그를 제보했습니다.", time: "12시간 전" },
+        ]}
+        contacts={[
+          { key: "c1", name: "박지호" },
+          { key: "c2", name: "최수아" },
+          { key: "c3", name: "이서연" },
+          { key: "c4", name: "김민준" },
+        ]}
+      />
     </div>
   );
 }

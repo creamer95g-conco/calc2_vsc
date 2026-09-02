@@ -28,7 +28,8 @@ design-system/
   src/
     tokens/       # 컬러, 타이포그래피, spacing, radius 등 디자인 토큰 (TS)
     styles/       # SUIT 폰트, CSS 변수, 글로벌 스타일
-    components/   # Button, Badge, Card, Input, Avatar, Tag, Sidebar, Topbar, StatCard, Table
+    components/   # Button, Badge, Card, Input, Avatar, Tag, Sidebar, RightSidebar, Topbar,
+                  # StatCard, Table, LineChart, DonutChart, BarList, StackedBarChart
     assets/       # 코앤코 로고
     index.ts      # 전체 barrel export
   demo/           # 컴포넌트를 조합한 샘플 대시보드 페이지 (Vite dev 서버)
@@ -48,7 +49,16 @@ import "@coanko/design-system/src/styles/global.css";
 - **spacing / radius**: SnowUI 키트에서 실측한 4/8/12/16/20/24/28/40/80px, radius 8/12/16/20px 체계
 - **타이포그래피**: SUIT 폰트, 12~36px 스케일
 
+## 차트 컴포넌트
+
+의존성 없이 순수 SVG/CSS로 구현했습니다 (별도 차트 라이브러리 미사용).
+
+- `LineChart`: 듀얼 라인 + 영역 채우기 (예: 기간별 추이)
+- `DonutChart`: 도넛 차트 + 범례
+- `BarList`: 항목별 수평 막대 리스트 (예: 유입 채널)
+- `StackedBarChart`: 카테고리별 누적 막대 차트 (예: 월별 마케팅 지표)
+
 ## 향후 작업
 
-- 피그마 파일의 차트(라인/도넛), 우측 사이드바(캘린더/액티비티), 모바일 뷰 등 나머지 화면 요소 추가 반영
+- 모바일 반응형 레이아웃 등 나머지 화면 요소 추가 반영
 - 사내 npm 레지스트리로 패키지 배포하여 다른 업무시스템 저장소에서 버전 관리와 함께 설치
