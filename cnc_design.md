@@ -264,6 +264,9 @@ React 기반이면 이 폴더를 그대로 복사하거나 npm 패키지로 설�
 | 컴포넌트 | 설명 |
 | --- | --- |
 | `LoginPage` | 좌측 브랜드 그라데이션 패널 + 우측 로그인 폼 (이메일/비밀번호/로그인 상태 유지/비밀번호 찾기) 전체 화면 |
+| `AiPromptPage` | AI 챗 화면 (빈 상태 인사말+추천 질문 → 대화 스레드 → 하단 입력창). 메시지 상태/API 호출은 상위에서 관리 |
+| `ChatMessage` | 챗 말풍선 (user/assistant, 타이핑 인디케이터 지원) — `AiPromptPage` 내부에서 사용, 단독 사용도 가능 |
+| `ChatInput` | 자동 높이 textarea + 전송 버튼 (Enter 전송 / Shift+Enter 줄바꿈) |
 
 ---
 
@@ -300,7 +303,22 @@ Dialog (행의 "수정" 클릭 시 오픈 — Radio/Textarea/Checkbox 등 폼 �
 
 저장·삭제·초대 등 액션 완료 시 `useToast()`로 성공/실패 피드백을 줍니다.
 
-### 6.3 로그인 화면
+### 6.3 AI 프롬프트(챗) 화면
+
+`AiPromptPage`를 Sidebar/Topbar 셸의 콘텐츠 영역에 그대로 넣습니다. 대화 화면은
+가로 폭이 넓을수록 좋으므로 이 페이지에서는 `RightSidebar`를 렌더링하지 않는 것을
+권장합니다.
+
+```tsx
+<AiPromptPage
+  messages={messages}
+  onSend={(text) => { /* AI API 호출 → setMessages */ }}
+  pending={isAssistantTyping}
+  suggestions={["이번 달 매출 요약해줘", "비활성 회원 목록 정리해줘"]}
+/>
+```
+
+### 6.4 로그인 화면
 
 `LoginPage` 컴포넌트를 그대로 사용:
 

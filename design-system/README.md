@@ -35,10 +35,10 @@ design-system/
     components/   # Button, Badge, Card, Input, Avatar, Tag, Sidebar, RightSidebar, Topbar,
                   # StatCard, Table, LineChart, DonutChart, BarList, StackedBarChart,
                   # Icon, Checkbox, Radio, Switch, Textarea, Select, Dialog, Tabs, Toast,
-                  # Pagination, LoginPage
+                  # Pagination, LoginPage, ChatMessage, ChatInput, AiPromptPage
     assets/       # 코앤코 로고
     index.ts      # 전체 barrel export
-  demo/           # 로그인 + 대시보드 + 내부 업무화면(회원 관리) 샘플 페이지 (Vite dev 서버)
+  demo/           # 로그인 + 대시보드 + 회원 관리 + AI 어시스턴트 샘플 페이지 (Vite dev 서버)
 ```
 
 ## 사용 예시
@@ -93,6 +93,26 @@ import "@coanko/design-system/src/styles/global.css";
 
 데모(`demo/App.tsx`)에서는 로그인 전에는 `LoginPage`만 보이고, 로그인 성공 시
 대시보드로 전환되며, Topbar의 로그아웃 버튼으로 다시 로그인 화면으로 돌아갈 수 있습니다.
+
+## AI 프롬프트(챗) 화면
+
+`AiPromptPage`는 빈 상태(로고 + 인사말 + 추천 질문 칩) → 대화 스레드 → 하단 고정
+입력창으로 구성된 챗 UI 전체 화면입니다. 메시지 상태와 실제 AI 호출은 상위에서
+관리합니다.
+
+```tsx
+<AiPromptPage
+  messages={messages}          // { id, role: 'user' | 'assistant', content, time }[]
+  onSend={(text) => { /* API 호출 후 setMessages */ }}
+  pending={isAssistantTyping}  // true면 타이핑 인디케이터 표시
+  suggestions={["이번 달 매출 요약해줘", "..."]}
+/>
+```
+
+내부적으로 `ChatMessage`(말풍선 + 타이핑 인디케이터)와 `ChatInput`(자동 높이 조절
+textarea + 전송 버튼, Enter 전송/Shift+Enter 줄바꿈)을 사용하며, 필요하면 두
+컴포넌트를 따로 가져와 커스텀 레이아웃을 만들 수도 있습니다. 데모(`demo/AiPage.tsx`)는
+`RightSidebar` 없이 전체 폭을 사용하는 예시입니다.
 
 ## 향후 작업
 

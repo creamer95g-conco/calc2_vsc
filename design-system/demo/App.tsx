@@ -3,8 +3,9 @@ import { Button, Icon, LoginPage, LoginValues, RightSidebar, Sidebar, Topbar, us
 import styles from "./App.module.css";
 import { DashboardPage } from "./DashboardPage";
 import { AdminPage } from "./AdminPage";
+import { AiPage } from "./AiPage";
 
-type PageKey = "overview" | "members";
+type PageKey = "overview" | "members" | "ai";
 
 export default function App() {
   const { toast } = useToast();
@@ -54,18 +55,21 @@ export default function App() {
       label: "Pages",
       items: [
         { key: "members", label: "회원 관리", active: page === "members", onClick: () => setPage("members") },
+        { key: "ai", label: "AI 어시스턴트", active: page === "ai", onClick: () => setPage("ai") },
         { key: "account", label: "Account" },
         { key: "corporate", label: "Corporate" },
       ],
     },
   ];
 
+  const breadcrumbLabel = page === "overview" ? "Default" : page === "members" ? "회원 관리" : "AI 어시스턴트";
+
   return (
     <div className={styles.layout}>
       <Sidebar sections={sidebarSections} />
       <div className={styles.main}>
         <Topbar
-          breadcrumb={["Dashboards", page === "overview" ? "Default" : "회원 관리"]}
+          breadcrumb={["Dashboards", breadcrumbLabel]}
           searchProps={{ "aria-label": "검색" }}
           userName="관리자"
           userRole="코앤코시스템"
@@ -76,27 +80,31 @@ export default function App() {
           }
         />
         <div className={styles.content}>
-          {page === "overview" ? <DashboardPage /> : <AdminPage />}
+          {page === "overview" && <DashboardPage />}
+          {page === "members" && <AdminPage />}
+          {page === "ai" && <AiPage />}
         </div>
       </div>
-      <RightSidebar
-        notifications={[
-          { key: "n1", message: "버그를 수정했습니다.", time: "방금 전", tone: "indigo" },
-          { key: "n2", message: "신규 회원이 가입했습니다.", time: "59분 전", tone: "brand" },
-          { key: "n3", message: "Andi Lane 님이 구독했습니다.", time: "오늘, 11:59 AM", tone: "indigo" },
-        ]}
-        activities={[
-          { key: "a1", name: "관리자", message: "스타일을 변경했습니다.", time: "방금 전" },
-          { key: "a2", name: "김민준", message: "새 버전을 배포했습니다.", time: "59분 전" },
-          { key: "a3", name: "이서연", message: "버그를 제보했습니다.", time: "12시간 전" },
-        ]}
-        contacts={[
-          { key: "c1", name: "박지호" },
-          { key: "c2", name: "최수아" },
-          { key: "c3", name: "이서연" },
-          { key: "c4", name: "김민준" },
-        ]}
-      />
+      {page !== "ai" && (
+        <RightSidebar
+          notifications={[
+            { key: "n1", message: "버그를 수정했습니다.", time: "방금 전", tone: "indigo" },
+            { key: "n2", message: "신규 회원이 가입했습니다.", time: "59분 전", tone: "brand" },
+            { key: "n3", message: "Andi Lane 님이 구독했습니다.", time: "오늘, 11:59 AM", tone: "indigo" },
+          ]}
+          activities={[
+            { key: "a1", name: "관리자", message: "스타일을 변경했습니다.", time: "방금 전" },
+            { key: "a2", name: "김민준", message: "새 버전을 배포했습니다.", time: "59분 전" },
+            { key: "a3", name: "이서연", message: "버그를 제보했습니다.", time: "12시간 전" },
+          ]}
+          contacts={[
+            { key: "c1", name: "박지호" },
+            { key: "c2", name: "최수아" },
+            { key: "c3", name: "이서연" },
+            { key: "c4", name: "김민준" },
+          ]}
+        />
+      )}
     </div>
   );
 }

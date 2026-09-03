@@ -26,5 +26,8 @@ export * from "./components/Tabs";
 export * from "./components/Toast";
 export * from "./components/Pagination";
 export * from "./components/LoginPage";
+export * from "./components/ChatMessage";
+export * from "./components/ChatInput";
+export * from "./components/AiPromptPage";
 
 export { default as coankoLogo } from "./assets/coanko-logo.png";
