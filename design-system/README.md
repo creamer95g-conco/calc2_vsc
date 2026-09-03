@@ -34,10 +34,11 @@ design-system/
     styles/       # SUIT 폰트, CSS 변수, 글로벌 스타일
     components/   # Button, Badge, Card, Input, Avatar, Tag, Sidebar, RightSidebar, Topbar,
                   # StatCard, Table, LineChart, DonutChart, BarList, StackedBarChart,
-                  # Icon, Checkbox, Radio, Switch, Textarea, Select, Dialog, Tabs, Toast, Pagination
+                  # Icon, Checkbox, Radio, Switch, Textarea, Select, Dialog, Tabs, Toast,
+                  # Pagination, LoginPage
     assets/       # 코앤코 로고
     index.ts      # 전체 barrel export
-  demo/           # 대시보드 + 내부 업무화면(회원 관리) 샘플 페이지 (Vite dev 서버)
+  demo/           # 로그인 + 대시보드 + 내부 업무화면(회원 관리) 샘플 페이지 (Vite dev 서버)
 ```
 
 ## 사용 예시
@@ -74,6 +75,24 @@ import "@coanko/design-system/src/styles/global.css";
 - `Tabs`: 탭 네비게이션
 - `Toast` / `useToast`: 앱을 `<ToastProvider>`로 감싼 뒤 `const { toast } = useToast()`로 사용
 - `Table`의 `sortable`/`selectable` 옵션과 `Pagination`: 목록 화면에서 정렬·행 선택·페이지네이션
+
+## 로그인 화면
+
+`LoginPage`는 좌측 브랜드 패널(그라데이션 + 로고 + 문구) + 우측 로그인 폼으로 구성된
+전체 화면 컴포넌트입니다. `onSubmit(values)`으로 이메일/비밀번호/로그인 상태 유지 값을
+전달받아 각 앱에서 실제 인증 로직을 연결하면 됩니다.
+
+```tsx
+<LoginPage
+  onSubmit={({ email, password, remember }) => { /* 인증 처리 */ }}
+  errorText={error}
+  loading={loading}
+  onForgotPassword={() => { /* ... */ }}
+/>
+```
+
+데모(`demo/App.tsx`)에서는 로그인 전에는 `LoginPage`만 보이고, 로그인 성공 시
+대시보드로 전환되며, Topbar의 로그아웃 버튼으로 다시 로그인 화면으로 돌아갈 수 있습니다.
 
 ## 향후 작업
 

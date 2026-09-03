@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { RightSidebar, Sidebar } from "../src";
-import { Topbar } from "../src";
+import { Button, Icon, LoginPage, LoginValues, RightSidebar, Sidebar, Topbar, useToast } from "../src";
 import styles from "./App.module.css";
 import { DashboardPage } from "./DashboardPage";
 import { AdminPage } from "./AdminPage";
@@ -8,7 +7,37 @@ import { AdminPage } from "./AdminPage";
 type PageKey = "overview" | "members";
 
 export default function App() {
+  const { toast } = useToast();
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [loginError, setLoginError] = useState<string | undefined>();
   const [page, setPage] = useState<PageKey>("overview");
+
+  const handleLogin = (values: LoginValues) => {
+    if (!values.password || values.password.length < 4) {
+      setLoginError("비밀번호는 4자 이상 입력해주세요.");
+      return;
+    }
+    setLoginError(undefined);
+    setLoggedIn(true);
+    toast(`${values.email} 님, 환영합니다.`, { tone: "success" });
+  };
+
+  const handleLogout = () => {
+    setLoggedIn(false);
+    setPage("overview");
+    toast("로그아웃되었습니다.");
+  };
+
+  if (!loggedIn) {
+    return (
+      <LoginPage
+        errorText={loginError}
+        onSubmit={handleLogin}
+        onForgotPassword={() => toast("관리자에게 비밀번호 재설정을 요청해주세요.")}
+        footer={<span>계정 문의는 사내 IT팀으로 연락해주세요.</span>}
+      />
+    );
+  }
 
   const sidebarSections = [
     {
@@ -40,6 +69,11 @@ export default function App() {
           searchProps={{ "aria-label": "검색" }}
           userName="관리자"
           userRole="코앤코시스템"
+          actions={
+            <Button variant="ghost" size="sm" onClick={handleLogout} aria-label="로그아웃">
+              <Icon name="logout" size={16} />
+            </Button>
+          }
         />
         <div className={styles.content}>
           {page === "overview" ? <DashboardPage /> : <AdminPage />}
