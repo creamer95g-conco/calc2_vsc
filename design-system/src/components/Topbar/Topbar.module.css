@@ -1,0 +1,93 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ccs-space-5) var(--ccs-space-7);
+  background: var(--ccs-surface-base);
+  border-bottom: 0.5px solid var(--ccs-black-alpha-10);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--ccs-space-2);
+  font-size: var(--ccs-font-size-base);
+  color: var(--ccs-black-alpha-40);
+}
+
+.breadcrumbCurrent {
+  color: var(--ccs-black-alpha-100);
+  font-weight: 600;
+}
+
+.searchWrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--ccs-space-2);
+  background: var(--ccs-black-alpha-4);
+  border-radius: var(--ccs-radius-lg);
+  padding: var(--ccs-space-1) var(--ccs-space-2);
+  width: 160px;
+  color: var(--ccs-black-alpha-20);
+  font-size: var(--ccs-font-size-base);
+}
+
+.searchWrapper input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--ccs-font-sans);
+  font-size: var(--ccs-font-size-base);
+  color: var(--ccs-black-alpha-100);
+  width: 100%;
+}
+
+.searchWrapper input::placeholder {
+  color: var(--ccs-black-alpha-20);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--ccs-space-5);
+}
+
+.iconGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--ccs-space-1);
+}
+
+.iconButton {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ccs-radius-md);
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ccs-black-alpha-80);
+}
+
+.iconButton:hover {
+  background: var(--ccs-black-alpha-4);
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--ccs-space-2);
+}
+
+.userName {
+  font-size: var(--ccs-font-size-sm);
+  font-weight: 600;
+  color: var(--ccs-black-alpha-100);
+}
+
+.userRole {
+  font-size: var(--ccs-font-size-xs);
+  color: var(--ccs-black-alpha-40);
+}

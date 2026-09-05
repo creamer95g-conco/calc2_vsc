@@ -1,0 +1,11 @@
+.icon {
+  font-family: "Material Symbols Outlined";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  white-space: nowrap;
+  word-wrap: normal;
+  flex-shrink: 0;
+  user-select: none;
+}

@@ -1,0 +1,58 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ccs-space-2);
+  cursor: pointer;
+  font-family: var(--ccs-font-sans);
+  font-size: var(--ccs-font-size-base);
+  color: var(--ccs-black-alpha-100);
+}
+
+.wrapper[data-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: var(--ccs-radius-full);
+  border: 1.5px solid var(--ccs-black-alpha-20);
+  background: var(--ccs-surface-base);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease;
+}
+
+.dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--ccs-radius-full);
+  background: var(--ccs-color-primary-600);
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+.input:checked + .dot {
+  border-color: var(--ccs-color-primary-600);
+}
+
+.input:checked + .dot::after {
+  transform: scale(1);
+}
+
+.input:focus-visible + .dot {
+  outline: 2px solid var(--ccs-color-primary-200);
+  outline-offset: 1px;
+}
